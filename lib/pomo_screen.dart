@@ -74,9 +74,10 @@ class PomoScreenState extends State<PomoScreen> {
           '$mins:$secs',
           style: TextStyle(
             fontFamily: "Montserrat",
-            fontSize: 80,
-            color: Colors.black,
-            fontWeight: FontWeight.w500,
+            fontSize: 100,
+            letterSpacing: 5,
+            color: Colors.white,
+            fontWeight: FontWeight.w900,
           ),
         ),
       ),
