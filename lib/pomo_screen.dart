@@ -12,6 +12,8 @@ class PomoScreen extends StatefulWidget {
 
 enum PomoState { work, rest }
 
+enum TimerState { pause, running }
+
 class PomoScreenState extends State<PomoScreen> {
   static const int workDuration = 25 * 60;
   static const int restDuration = 15 * 60;
@@ -21,9 +23,10 @@ class PomoScreenState extends State<PomoScreen> {
   Timer? timer;
 
   PomoState pomoState = PomoState.work;
+  TimerState timerState = TimerState.pause;
 
   void startTimer() {
-    if (timer != null || seconds == 0) return;
+    if (timer != null) return;
 
     timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (seconds > 1) {
@@ -51,10 +54,21 @@ class PomoScreenState extends State<PomoScreen> {
     super.dispose();
   }
 
-  @override
-  void initState() {
-    super.initState();
-    startTimer();
+  void toggleTimer() {
+    if (timerState == TimerState.running) {
+      timer?.cancel();
+      timer = null;
+
+      setState(() {
+        timerState = TimerState.pause;
+      });
+    } else {
+      setState(() {
+        timerState = TimerState.running;
+      });
+
+      startTimer();
+    }
   }
 
   @override
@@ -70,15 +84,40 @@ class PomoScreenState extends State<PomoScreen> {
     return Scaffold(
       backgroundColor: pomoColor,
       body: Center(
-        child: Text(
-          '$mins:$secs',
-          style: TextStyle(
-            fontFamily: "Montserrat",
-            fontSize: 100,
-            letterSpacing: 5,
-            color: Colors.white,
-            fontWeight: FontWeight.w900,
-          ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              '$mins:$secs',
+              style: TextStyle(
+                fontFamily: "Montserrat",
+                fontSize: 100,
+                letterSpacing: 5,
+                color: AppColors.foreground,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+
+            FilledButton(
+              onPressed: toggleTimer,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.foreground,
+                padding: EdgeInsets.symmetric(horizontal: 50, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(50),
+                ),
+              ),
+              child: Text(
+                "stop",
+                style: TextStyle(
+                  fontFamily: "Montserrat",
+                  fontSize: 27,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
