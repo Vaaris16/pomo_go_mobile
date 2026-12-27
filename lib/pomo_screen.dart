@@ -76,25 +76,45 @@ class PomoScreenState extends State<PomoScreen> {
     final mins = (seconds ~/ 60).toString().padLeft(2, '0');
     final secs = (seconds % 60).toString().padLeft(2, '0');
 
-    final pomoColor = switch (pomoState) {
+    final pomoBgColor = switch (pomoState) {
       PomoState.work => AppColors.red,
       PomoState.rest => AppColors.green,
     };
 
+    final pomoIndicatorColor = switch (pomoState) {
+      PomoState.work => AppColors.indicatorWork,
+      PomoState.rest => AppColors.indicatorRest,
+    };
+
     return Scaffold(
-      backgroundColor: pomoColor,
+      backgroundColor: pomoBgColor,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Container(
+              decoration: BoxDecoration(
+                color: pomoIndicatorColor,
+                borderRadius: BorderRadius.circular(50),
+              ),
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+              child: Text(
+                pomoState == PomoState.work ? "WORK" : "REST",
+                style: TextStyle(
+                  color: AppColors.foreground,
+                  letterSpacing: 2,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 12,
+                ),
+              ),
+            ),
             Text(
               '$mins:$secs',
               style: TextStyle(
                 fontFamily: "Montserrat",
                 fontSize: 100,
-                letterSpacing: 5,
                 color: AppColors.foreground,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
 
@@ -102,18 +122,18 @@ class PomoScreenState extends State<PomoScreen> {
               onPressed: toggleTimer,
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.foreground,
-                padding: EdgeInsets.symmetric(horizontal: 50, vertical: 10),
+                padding: EdgeInsets.symmetric(horizontal: 45, vertical: 10),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(50),
                 ),
               ),
               child: Text(
-                "stop",
+                timerState == TimerState.running ? "Stop" : "Start",
                 style: TextStyle(
                   fontFamily: "Montserrat",
-                  fontSize: 27,
+                  fontSize: 18,
                   color: Colors.black,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
