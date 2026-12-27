@@ -97,7 +97,7 @@ class PomoScreenState extends State<PomoScreen> {
                 color: pomoIndicatorColor,
                 borderRadius: BorderRadius.circular(50),
               ),
-              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+              padding: EdgeInsets.symmetric(vertical: 7, horizontal: 20),
               child: Text(
                 pomoState == PomoState.work ? "WORK" : "REST",
                 style: TextStyle(
