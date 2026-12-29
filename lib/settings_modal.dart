@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pomo_go_mobile/app_colors.dart';
 import 'package:pomo_go_mobile/timer_settings.dart';
 import 'package:pomo_go_mobile/pomo_screen.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SettingsSheet extends StatefulWidget {
   final TimerSettings timerSettings;
@@ -61,11 +62,8 @@ class SettingsSheetState extends State<SettingsSheet> {
     return Container(
       padding: const EdgeInsets.all(24),
       width: screenW,
-      color: widget.pomoState == PomoState.work
-          ? AppColors.red
-          : AppColors.green,
       child: Column(
-        spacing: 7,
+        spacing: 15,
         mainAxisSize: MainAxisSize.min,
         children: [
           durationField(workController, widget.pomoState, "Work Time"),
@@ -86,13 +84,18 @@ class SettingsSheetState extends State<SettingsSheet> {
 Widget resetFields({required VoidCallback resetSettings}) {
   return TextButton(
     onPressed: resetSettings,
+    style: TextButton.styleFrom(
+      foregroundColor: AppColors.foreground,
+      padding: EdgeInsets.zero,
+      minimumSize: Size.zero,
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    ),
     child: Text(
       "Reset settings",
       style: TextStyle(
         color: AppColors.foreground,
-        fontFamily: "Montserrat",
-        fontWeight: FontWeight.w900,
-        fontSize: 16,
+        fontWeight: FontWeight.w700,
+        fontSize: 16.sp,
       ),
     ),
   );
@@ -102,15 +105,14 @@ Widget saveSettingsButton({required VoidCallback saveSettings}) {
   return FilledButton(
     onPressed: saveSettings,
     style: FilledButton.styleFrom(
-      padding: EdgeInsets.symmetric(vertical: 5, horizontal: 25),
+      padding: EdgeInsets.symmetric(vertical: 3.h, horizontal: 25.w),
       backgroundColor: AppColors.foreground,
     ),
     child: Text(
       "Save",
       style: TextStyle(
-        fontSize: 16,
+        fontSize: 16.sp,
         fontWeight: FontWeight.w700,
-        fontFamily: "Montserrat",
         color: Colors.black,
       ),
     ),
@@ -123,7 +125,7 @@ Widget durationField(
   String label,
 ) {
   return Container(
-    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 12),
+    padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 10.h),
     decoration: BoxDecoration(
       border: Border(
         bottom: BorderSide(color: AppColors.foreground, width: 0.25),
@@ -135,25 +137,27 @@ Widget durationField(
         Text(
           label,
           style: TextStyle(
-            fontFamily: "Montserrat",
             fontWeight: FontWeight.w700,
             color: AppColors.foreground,
-            fontSize: 16,
+            fontSize: 16.sp,
           ),
         ),
         SizedBox(
-          width: 95,
+          width: 95.w,
           child: TextField(
+            cursorColor: AppColors.foreground,
             controller: durationController,
             style: TextStyle(
               color: AppColors.foreground,
-              fontFamily: "Montserrat",
               fontWeight: FontWeight.w700,
-              fontSize: 16,
+              fontSize: 16.sp,
             ),
             decoration: InputDecoration(
               isDense: true,
-              contentPadding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              contentPadding: EdgeInsets.symmetric(
+                vertical: 8.h,
+                horizontal: 10.w,
+              ),
               filled: true,
               fillColor: pomoState == PomoState.work
                   ? AppColors.darkRedWork
@@ -168,9 +172,8 @@ Widget durationField(
                   "min",
                   style: TextStyle(
                     color: AppColors.foreground,
-                    fontFamily: "Montserrat",
                     fontWeight: FontWeight.w700,
-                    fontSize: 16,
+                    fontSize: 16.sp,
                   ),
                 ),
               ),

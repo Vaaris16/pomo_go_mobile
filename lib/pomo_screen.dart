@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pomo_go_mobile/app_colors.dart';
 import 'package:pomo_go_mobile/settings_modal.dart';
 import 'package:pomo_go_mobile/timer_settings.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'dart:async';
 
@@ -18,8 +19,8 @@ enum PomoState { work, rest }
 enum TimerState { pause, running }
 
 class PomoScreenState extends State<PomoScreen> {
-  int get workDuration => widget.timerSettings.minutesWork * 1;
-  int get restDuration => widget.timerSettings.minutesRest * 1;
+  int get workDuration => widget.timerSettings.minutesWork * 60;
+  int get restDuration => widget.timerSettings.minutesRest * 60;
 
   late int seconds;
 
@@ -106,24 +107,26 @@ class PomoScreenState extends State<PomoScreen> {
                 Container(
                   decoration: BoxDecoration(
                     color: pomoIndicatorColor,
-                    borderRadius: BorderRadius.circular(50),
+                    borderRadius: BorderRadius.circular(50.r),
                   ),
-                  padding: EdgeInsets.symmetric(vertical: 7, horizontal: 20),
+                  padding: EdgeInsets.symmetric(
+                    vertical: 10.h,
+                    horizontal: 20.w,
+                  ),
                   child: Text(
                     pomoState == PomoState.work ? "WORK" : "REST",
                     style: TextStyle(
                       color: AppColors.foreground,
-                      letterSpacing: 2,
+                      letterSpacing: 3,
                       fontWeight: FontWeight.w900,
-                      fontSize: 12,
+                      fontSize: 12.sp,
                     ),
                   ),
                 ),
                 Text(
                   '$mins:$secs',
                   style: TextStyle(
-                    fontFamily: "Montserrat",
-                    fontSize: 100,
+                    fontSize: 110.sp,
                     color: AppColors.foreground,
                     fontWeight: FontWeight.w700,
                   ),
@@ -133,15 +136,17 @@ class PomoScreenState extends State<PomoScreen> {
                   onPressed: toggleTimer,
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.foreground,
-                    padding: EdgeInsets.symmetric(horizontal: 45, vertical: 10),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 45.w,
+                      vertical: 11.h,
+                    ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50),
+                      borderRadius: BorderRadius.circular(50.r),
                     ),
                   ),
                   child: Text(
                     timerState == TimerState.running ? "Stop" : "Start",
                     style: TextStyle(
-                      fontFamily: "Montserrat",
                       fontSize: 18,
                       color: Colors.black,
                       fontWeight: FontWeight.w600,
@@ -154,12 +159,20 @@ class PomoScreenState extends State<PomoScreen> {
           Positioned(
             right: 0,
             left: 0,
-            bottom: 40,
+            bottom: 40.h,
             child: Center(
               child: FilledButton(
                 onPressed: () => {
                   showModalBottomSheet(
                     context: (context),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.vertical(
+                        top: Radius.circular(25.r),
+                      ),
+                    ),
+                    backgroundColor: pomoState == PomoState.work
+                        ? AppColors.red
+                        : AppColors.green,
                     builder: (context) => SettingsSheet(
                       timerSettings: widget.timerSettings,
                       pomoState: pomoState,
@@ -174,12 +187,21 @@ class PomoScreenState extends State<PomoScreen> {
                   ),
                 },
                 style: FilledButton.styleFrom(
-                  padding: EdgeInsets.symmetric(vertical: 10, horizontal: 25),
+                  padding: EdgeInsets.symmetric(
+                    vertical: 12.h,
+                    horizontal: 25.w,
+                  ),
                   backgroundColor: pomoState == PomoState.work
                       ? AppColors.darkRedWork
                       : AppColors.darkGreenRest,
                 ),
-                child: Text("Settings", style: TextStyle(color: Colors.white)),
+                child: Text(
+                  "Settings",
+                  style: TextStyle(
+                    color: AppColors.foreground,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ),
           ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pomo_go_mobile/app_colors.dart';
 import 'package:pomo_go_mobile/pomo_screen.dart';
 import 'package:pomo_go_mobile/timer_settings.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen extends StatefulWidget {
   final TimerSettings timerSettings;
@@ -36,8 +37,7 @@ class SplashScreenState extends State<SplashScreen> {
           "Pomo-Go",
           style: TextStyle(
             color: Colors.white,
-            fontSize: 48,
-            fontFamily: "Montserrat",
+            fontSize: 48.sp,
             fontWeight: FontWeight(900),
           ),
         ),
