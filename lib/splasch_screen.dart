@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pomo_go_mobile/app_colors.dart';
 import 'package:pomo_go_mobile/pomo_screen.dart';
+import 'package:pomo_go_mobile/timer_settings.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  final TimerSettings timerSettings;
+  const SplashScreen({super.key, required this.timerSettings});
 
   @override
   State<SplashScreen> createState() => SplashScreenState();
@@ -18,7 +20,9 @@ class SplashScreenState extends State<SplashScreen> {
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => PomoScreen()),
+        MaterialPageRoute(
+          builder: (context) => PomoScreen(timerSettings: widget.timerSettings),
+        ),
       );
     });
   }

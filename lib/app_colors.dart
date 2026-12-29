@@ -8,4 +8,7 @@ class AppColors {
 
   static const Color indicatorRest = Color(0xFF45755a);
   static const Color indicatorWork = Color(0xFFb4443e);
+
+  static const Color darkGreenRest = Color(0xFF3d6850);
+  static const Color darkRedWork = Color(0xFFa13b37);
 }
